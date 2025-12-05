@@ -1,4 +1,4 @@
-package com.rizvi;
+package com.rizvi.demo;
 
 class MyRunnable implements Runnable{
    public void run(){

@@ -1,7 +1,6 @@
 package com.rizvi.demo2;
 
-public class App implements Runnable {
-
+public class Runner implements Runnable {
 
     @Override
     public void run() {
@@ -16,12 +15,14 @@ public class App implements Runnable {
             }
         }
 
-
-
     }
 
     public static void main(String[] args) {
 
-       Thread t1 = new Thread()
+       Thread t1 = new Thread(new Runner());
+       t1.start();
+
+        Thread t2 = new Thread(new Runner());
+        t2.start();
     }
 }

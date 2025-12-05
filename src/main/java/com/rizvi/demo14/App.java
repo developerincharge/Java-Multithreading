@@ -1,4 +1,5 @@
-package com.rizvi.demo13;
+package com.rizvi.demo14;
+
 
 public class App {
     public static void main(String[] args) {
@@ -10,7 +11,7 @@ public class App {
                 try {
                     processor.produce();
                 } catch (Exception e) {
-                    throw new RuntimeException(e);
+                   Thread.currentThread().interrupt();
                 }
             }
         });
@@ -22,7 +23,7 @@ public class App {
                 try {
                     processor.consume();
                 } catch (Exception e) {
-                    throw new RuntimeException(e);
+                    Thread.currentThread().interrupt();
                 }
             }
         });
@@ -34,7 +35,7 @@ public class App {
             t1.join();
             t2.join();
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+           Thread.currentThread().interrupt();
         }
     }
 }

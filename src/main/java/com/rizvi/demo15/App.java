@@ -1,15 +1,15 @@
-package com.rizvi.demo14;
+package com.rizvi.demo15;
 
 
 public class App {
     public static void main(String[] args) {
-        final Processor processor = new Processor();
+        final Runner runner = new Runner();
 
         Thread t1 = new Thread(new Runnable() {
             public void run() {
 
                 try {
-                    processor.produce();
+                    runner.firstThread();
                 } catch (Exception e) {
                    Thread.currentThread().interrupt();
                 }
@@ -21,7 +21,7 @@ public class App {
             public void run() {
 
                 try {
-                    processor.consume();
+                    runner.secondThread();
                 } catch (Exception e) {
                     Thread.currentThread().interrupt();
                 }
@@ -34,6 +34,7 @@ public class App {
         try {
             t1.join();
             t2.join();
+            runner.finished();
         } catch (InterruptedException e) {
            Thread.currentThread().interrupt();
         }
